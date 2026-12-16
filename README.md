@@ -67,7 +67,7 @@ Task tools:
 
 ## Notes
 
-- All extension logic is implemented in ClojureScript and compiled into the root `index.js`.
+- The [extension hooks](src/pi_logseq/extension.cljs) and [database layer](src/pi_logseq/db.cljs) are written in ClojureScript and compiled into the root `index.js`.
 - Runtime does not invoke `shadow-cljs` or any subprocess build step.
 - Memory injection is transient (`context` hook), so it does not bloat session history.
 - With verifier model disabled, the extension runs fully model-free for minimum cost.
