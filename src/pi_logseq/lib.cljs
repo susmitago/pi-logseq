@@ -8,32 +8,32 @@
 (def max-sentence-length 220)
 
 (def strong-memory-patterns
-  [#"\bremember\b"
-   #"\bfrom now on\b"
-   #"\balways\b"
-   #"\bnever\b"
-   #"\bmust\b"
-   #"\bdo not\b"
-   #"\bdon't\b"])
+  [#"(?i)\bremember\b"
+   #"(?i)\bfrom now on\b"
+   #"(?i)\balways\b"
+   #"(?i)\bnever\b"
+   #"(?i)\bmust\b"
+   #"(?i)\bdo not\b"
+   #"(?i)\bdon't\b"])
 
 (def memory-patterns
   (concat strong-memory-patterns
-          [#"\bprefer\b"
-           #"\bplease use\b"
-           #"\bwe use\b"
-           #"\bwe do not\b"
-           #"\bwe don't\b"
-           #"\bconvention\b"
-           #"\bworkflow\b"
-           #"\bstyle\b"
-           #"\bpolicy\b"]))
+          [#"(?i)\bprefer\b"
+           #"(?i)\bplease use\b"
+           #"(?i)\bwe use\b"
+           #"(?i)\bwe do not\b"
+           #"(?i)\bwe don't\b"
+           #"(?i)\bconvention\b"
+           #"(?i)\bworkflow\b"
+           #"(?i)\bstyle\b"
+           #"(?i)\bpolicy\b"]))
 
 (def ephemeral-patterns
-  [#"\b(today|now|currently|just now)\b"
-   #"\b(done|finished|passed|failed|running|started)\b"
+  [#"(?i)\b(today|now(?! on\b)|currently)\b"
+   #"(?i)\b(done|finished|passed|failed|running|started)\b"
    #"^\$"
-   #"\bexit code\b"
-   #"\berror:\b"])
+   #"(?i)\bexit code\b"
+   #"(?i)\berror:"])
 
 (def memory-id-namespace "f3db30bf-4ca3-4e8a-9be9-98a335fdf2e8")
 

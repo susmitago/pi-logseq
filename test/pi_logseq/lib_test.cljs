@@ -42,3 +42,23 @@
   (let [records [{:text "Prefer concise commit messages" :scope "project" :updatedAt 10 :confidence 0.9}]
         block (lib/build-memory-context-block records 5 10)]
     (is (= "" block))))
+
+(deftest extract-auto-memory-candidates-ignores-letter-case
+  (doseq [text ["Always use pnpm for installs."
+                "Never force push to master."
+                "Prefer small pull requests."
+                "From now on run the linter first."]]
+    (let [messages (clj->js [{:role "user" :content text}])
+          candidates (lib/extract-auto-memory-candidates messages {:scope "project"})]
+      (is (= [text] (map :text candidates))))))
+
+(deftest has-strong-memory-signal-ignores-letter-case
+  (is (lib/has-strong-memory-signal "Remember the release checklist"))
+  (is (lib/has-strong-memory-signal "remember the release checklist"))
+  (is (not (lib/has-strong-memory-signal "The release checklist is long"))))
+
+(deftest is-likely-ephemeral-ignores-letter-case-and-reads-errors
+  (is (lib/is-likely-ephemeral? "Today we use the staging server"))
+  (is (lib/is-likely-ephemeral? "Error: we use a missing module"))
+  (is (lib/is-likely-ephemeral? "build error: we use a missing module"))
+  (is (not (lib/is-likely-ephemeral? "We use pnpm for installs"))))
